@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_app_visibility_list" model="ir.ui.view">
+        <field name="name">res.groups.app.visibility.list</field>
+        <field name="model">res.groups</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <tree string="App Visibility" delete="false">
+                <field name="name" />
+                <field name="restrict_visible_apps" />
+                <field name="visible_app_menu_ids" widget="many2many_tags" />
+            </tree>
+        </field>
+    </record>
+    <record id="view_app_visibility_form" model="ir.ui.view">
+        <field name="name">res.groups.app.visibility.form</field>
+        <field name="model">res.groups</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="App Visibility" delete="false">
+                <sheet>
+                    <h1><field name="name" placeholder="Group name" /></h1>
+                    <group>
+                        <field name="restrict_visible_apps" />
+                        <field name="visible_app_menu_ids" widget="many2many_tags" invisible="not restrict_visible_apps" options="{'no_create': True, 'no_open': True}" />
+                    </group>
+                    <div class="text-muted">
+                        Normal access rights still apply. An enabled restriction with no apps hides all apps.
+                        Multiple restricted groups allow only apps selected in every restricted group.
+                        Settings administrators are exempt. Reload Odoo after changes.
+                    </div>
+                    <notebook>
+                        <page name="members" string="Users">
+                            <field name="users" domain="[('share', '=', False)]" context="{'search_default_filter_no_share': 1}" options="{'no_create': True}" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_app_visibility" model="ir.actions.act_window">
+        <field name="name">App Visibility</field>
+        <field name="res_model">res.groups</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_app_visibility_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_app_visibility_form')})]" />
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]" />
+        <field name="context">{'default_restrict_visible_apps': True}</field>
+    </record>
+    <menuitem id="menu_app_visibility" name="App Visibility" parent="base.menu_administration" action="action_app_visibility" groups="base.group_no_one" sequence="111" />
+</odoo>
