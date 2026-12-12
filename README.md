@@ -1,1 +1,0 @@
-# sh_group_app_visibility

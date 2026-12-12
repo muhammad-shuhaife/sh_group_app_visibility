@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_groups_form_app_visibility" model="ir.ui.view">
+        <field name="name">res.groups.form.app.visibility</field>
+        <field name="model">res.groups</field>
+        <field name="inherit_id" ref="base.view_groups_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="App Visibility" name="app_visibility" groups="base.group_system">
+                    <group>
+                        <field name="restrict_visible_apps"/>
+                        <field name="visible_app_menu_ids" widget="many2many_tags"
+                               invisible="not restrict_visible_apps"
+                               options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <div class="text-muted">
+                        Select the apps this group may see. Normal access rights still apply.
+                        An enabled restriction with no apps hides all apps.
+                        If a user belongs to several restricted groups, only apps selected in every restricted group remain visible.
+                        Settings administrators are exempt. Reload the browser after changes.
+                        This setting hides navigation; it does not restrict access to data.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
