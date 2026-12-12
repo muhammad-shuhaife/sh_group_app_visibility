@@ -2,7 +2,7 @@
     "name": "Group App Visibility",
     "version": "20.0.1.0.2",
     "summary": "Choose visible apps on user groups through Settings",
-    "images": ["static/description/banner.svg"],
+    "images": ["static/description/cover.png"],
     "author": "Shuhaife Binhamza",
     "website": "http://shuhaife.pages.dev/",
     "license": "LGPL-3",
